@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PROGRESSBAR.ViewModels"
+             x:Class="PROGRESSBAR.Views.MainPage"
+             Title="Прогресс-бар">
+
+    <ContentPage.BindingContext>
+        <local:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+        <ProgressBar Progress="{Binding ProgressValue}" 
+                     HeightRequest="30" 
+                     BackgroundColor="LightGray" />
+
+        <Label Text="{Binding ProgressValue, StringFormat='{0:P0}'}" 
+               HorizontalOptions="Center" 
+               FontSize="Medium" />
+
+        <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+            <Button Text="Увеличить" 
+                    Command="{Binding IncreaseCommand}" />
+            <Button Text="Сброс" 
+                    Command="{Binding ResetCommand}" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>
